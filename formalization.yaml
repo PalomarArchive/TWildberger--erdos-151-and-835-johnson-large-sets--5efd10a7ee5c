@@ -1,0 +1,153 @@
+version: v0.4
+project:
+  name: "Erdős Problems #151 and #835: Clique-Transversal Bounds and Complement-Invariant Johnson Large-Set Obstructions"
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization proving nine public theorems aligned
+    with FormalConjectures/ErdosProblems/151.lean and FormalConjectures/ErdosProblems/835.lean
+    (google-deepmind/formal-conjectures commit 5f2098d5aa4410777edbbc2d49b5b8671eec7835) with
+    0 placeholders, 0 custom axioms, and 0 native_decide:
+    (1)-(5) Erdos151.erdos_151.variants.cliqueFree_three, Erdos151.erdos_151.variants.sqrt_bound,
+    Erdos151.erdos_151_erdos_gallai_tuza_triangular (k*(k+1) <= 2*n -> cliqueTransversalNumber G
+    <= n - k, Erdős-Gallai-Tuza 1992), Erdos151.erdos_151_sharp_cliqueFree_three, and
+    Erdos151.erdos_151_small_regimes (n <= 8 and 10 <= n <= 13); and
+    (6)-(9) Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases and
+    Erdos835.chromaticNumber_johnson_2k_k_lower_bound (3 <= k <= 8 -> k + 1 < chi(J(2k, k))),
+    Erdos835.johnson_chromaticNumber_composite, and Erdos835.johnson_chromaticNumber_odd,
+    established via the universal integer inclusion-exclusion equation (k + 1) * x_0 =
+    k * (-1)^k + 1 (forcing C(B^c) = C(B) and Large-Set Steiner structure LS(k-1, k, 2k)),
+    a zero-compute 4-cycle sign-parity obstruction at k = 4, and a Fin 6 syntheme-total
+    1-factorization kernel reduction at k = 6.
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C15'
+  - '05B05'
+  - '05C69'
+  - '68V20'
+sources:
+- title: "Covering the cliques of a graph with vertices"
+  authors:
+  - Paul Erdős
+  - Tibor Gallai
+  - Zsolt Tuza
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/151
+  location: "Discrete Mathematics 108 (1992), 279-289"
+  note: >-
+    Establishes the triangular clique-transversal bound k*(k+1) <= 2*n -> tau(G) <= n - k,
+    implying tau(G) <= n - floor(sqrt(n)), alongside the triangle-free bound tau(G) <= n - H(n).
+- title: "Erdős Problem 835 and Chromatic Numbers of Middle Johnson Graphs J(2k, k)"
+  authors:
+  - Paul Erdős
+  - Moshe Rosenfeld
+  type: paper
+  relationship: formalizes
+  id: https://www.erdosproblems.com/835
+  location: "Problem #835 (3 <= k <= 8, odd k, and composite k + 1 obstructions)"
+  note: >-
+    Proves chi(J(2k, k)) > k + 1 for all 3 <= k <= 8, all odd k > 2, and all composite k + 1
+    with 0 native_decide via universal complement-invariance C(B^c) = C(B), 4-cycle sign parity
+    at k = 4, and Fin 6 syntheme-total 1-factorization correspondences at k = 6.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/5f2098d5aa4410777edbbc2d49b5b8671eec7835
+  relationship: aligns_with
+  note: >-
+    Aligns character-for-character with the unformalized @[category research solved] theorems
+    in FormalConjectures/ErdosProblems/151.lean and FormalConjectures/ErdosProblems/835.lean.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of all nine public theorems in Erdos151 and
+    Erdos835 over stock Mathlib v4.36.0 (0 placeholders, 0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    - GPT-6.3 Astra
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger and Anugya Sood, Simplicial Helmholtz-Hodge Quorum
+      and GPT-6.3 Astra co-designed and audited the structural reductions, and Gemini Carbon
+      drafted and verified the Lean 4.36.0 proof modules against stock Mathlib v4.36.0,
+      Audit.lean parity checks, and external leanchecker --fresh replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Tyler Wildberger and Anugya Sood reviewed the mathematical problem statements, proof
+    accounts, and exact theorem-signature parity with FormalConjectures/ErdosProblems/151.lean
+    and FormalConjectures/ErdosProblems/835.lean, together with Audit.lean axiom checks and
+    external kernel replay logs.
+  reviewers:
+  - Tyler Wildberger
+  - Anugya Sood (The Hebrew University of Jerusalem)
+alignment:
+  namespace: Erdos835
+  statements:
+  - source: "FormalConjectures/ErdosProblems/835.lean (3 <= k <= 8 chromatic lower bound, explicit k)"
+    lean: Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases
+    module: Solution
+    status: proved
+    note: Proves J(2*k, k).chromaticNumber > k + 1 for all 3 <= k <= 8 with 0 native_decide.
+  - source: "FormalConjectures/ErdosProblems/835.lean (3 <= k <= 8 chromatic lower bound, implicit k)"
+    lean: Erdos835.chromaticNumber_johnson_2k_k_lower_bound
+    module: Solution
+    status: proved
+    note: Proves k + 1 < J(2*k, k).chromaticNumber for all 3 <= k <= 8 with 0 native_decide.
+  - source: "Ma & Tang / FormalConjectures/ErdosProblems/835.lean (composite k + 1 obstruction)"
+    lean: Erdos835.johnson_chromaticNumber_composite
+    module: Solution
+    status: proved
+    note: Proves k + 1 < J(2*k, k).chromaticNumber for all k > 2 with (k + 1) composite (0 decide).
+  - source: "FormalConjectures/ErdosProblems/835.lean (odd k > 2 obstruction)"
+    lean: Erdos835.johnson_chromaticNumber_odd
+    module: Solution
+    status: proved
+    note: Proves k + 1 < J(2*k, k).chromaticNumber for all odd k > 2 via (k + 1) * x_0 = 1 - k < 0.
+  - source: "Erdős, Gallai & Tuza (1992) / FormalConjectures/ErdosProblems/151.lean (triangle-free case)"
+    lean: Erdos151.erdos_151.variants.cliqueFree_three
+    module: Solution
+    status: proved
+    note: Proves cliqueTransversalNumber G <= n - H n for every triangle-free graph G on Fin n.
+  - source: "Erdős, Gallai & Tuza (1992) / FormalConjectures/ErdosProblems/151.lean (sqrt bound)"
+    lean: Erdos151.erdos_151.variants.sqrt_bound
+    module: Solution
+    status: proved
+    note: Proves cliqueTransversalNumber G <= n - Nat.sqrt n for every graph G on Fin n.
+  - source: "Erdős, Gallai & Tuza (1992), Discrete Math. 108, 279-289 (triangular clique-transversal bound)"
+    lean: Erdos151.erdos_151_erdos_gallai_tuza_triangular
+    module: Solution
+    status: proved
+    note: Proves k * (k + 1) <= 2 * n -> cliqueTransversalNumber G <= n - k.
+  - source: "Sharpness of triangle-free clique-transversal bound for all n"
+    lean: Erdos151.erdos_151_sharp_cliqueFree_three
+    module: Solution
+    status: proved
+    note: Constructs for every n a triangle-free graph G on Fin n with cliqueTransversalNumber G = n - H n.
+  - source: "Erdős Problem #151 small-order verification (n <= 8 and 10 <= n <= 13)"
+    lean: Erdos151.erdos_151_small_regimes
+    module: Solution
+    status: proved
+    note: Proves cliqueTransversalNumber G <= n - H n for all n <= 8 and 10 <= n <= 13.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős, Tibor Gallai, Zsolt Tuza, Moshe Rosenfeld, Ma, and Quanyu Tang.

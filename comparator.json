@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos151.erdos_151.variants.cliqueFree_three",
+    "Erdos151.erdos_151.variants.sqrt_bound",
+    "Erdos151.erdos_151_erdos_gallai_tuza_triangular",
+    "Erdos151.erdos_151_sharp_cliqueFree_three",
+    "Erdos151.erdos_151_small_regimes",
+    "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
+    "Erdos835.chromaticNumber_johnson_2k_k_lower_bound",
+    "Erdos835.johnson_chromaticNumber_composite",
+    "Erdos835.johnson_chromaticNumber_odd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
